@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing — Orbit CAC Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FFFFFF; --bg-subtle:#F7F7F8; --bg-card:#FAFAFA; --accent:#6C47FF; --accent-2:#FF5C3A; --accent-3:#00C47A; --text:#0D0D0D; --text-muted:#6B7280; --border:#E5E7EB; --border-strong:#D1D5DB; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:68px; border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(255,255,255,0.95); backdrop-filter:blur(12px); z-index:100; }
+    .nav-logo { font-weight:800; font-size:22px; letter-spacing:-0.04em; color:var(--text); text-decoration:none; }
+    .nav-logo span { color:var(--accent); }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--text-muted); font-weight:500; font-size:15px; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text); }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; transition:all .2s; cursor:pointer; border:none; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#5535e0; }
+    .btn-secondary { background:transparent; color:var(--text); border:1.5px solid var(--border-strong); }
+    .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+    section { padding:80px 48px; }
+    .container { max-width:1100px; margin:0 auto; }
+    .section-label { font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-weight:700; color:var(--accent); margin-bottom:12px; }
+    h1 { font-size:56px; font-weight:800; letter-spacing:-0.03em; line-height:1.05; margin-bottom:16px; }
+    h2 { font-size:42px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin-bottom:16px; }
+    .hero-section { text-align:center; padding:96px 48px 64px; background:var(--bg-subtle); }
+    .hero-section p { font-size:19px; color:var(--text-muted); max-width:540px; margin:0 auto; }
+    .toggle-row { display:flex; align-items:center; gap:12px; justify-content:center; margin-top:28px; }
+    .toggle-label { font-size:15px; font-weight:600; }
+    .toggle-badge { background:rgba(0,196,122,0.1); color:var(--accent-3); font-size:12px; font-weight:700; padding:3px 10px; border-radius:100px; }
+
+    .pricing-section { padding:64px 48px 96px; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1000px; margin:0 auto; }
+    .pricing-card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:40px; position:relative; }
+    .pricing-card.popular { background:#fff; border:2px solid var(--accent); box-shadow:0 12px 48px rgba(108,71,255,0.15); }
+    .popular-badge { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff; font-size:12px; font-weight:700; padding:5px 16px; border-radius:100px; white-space:nowrap; }
+    .plan-name { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:12px; }
+    .plan-price { font-family:'JetBrains Mono',monospace; font-size:52px; font-weight:600; letter-spacing:-0.03em; line-height:1; margin-bottom:4px; }
+    .plan-price span { font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:var(--text-muted); }
+    .plan-billing { font-size:13px; color:var(--text-muted); margin-bottom:20px; }
+    .plan-desc { font-size:15px; color:var(--text-muted); line-height:1.6; margin-bottom:28px; padding-bottom:28px; border-bottom:1px solid var(--border); }
+    .plan-features { list-style:none; margin-bottom:32px; }
+    .plan-features li { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); font-size:14px; line-height:1.5; }
+    .plan-features li:last-child { border-bottom:none; }
+    .plan-features li .check { color:var(--accent-3); font-weight:700; flex-shrink:0; }
+    .plan-features li.muted { color:var(--text-muted); }
+
+    /* COMPARISON TABLE */
+    .comp-section { background:var(--bg-subtle); }
+    .comp-table { width:100%; border-collapse:collapse; margin-top:48px; }
+    .comp-table th { padding:14px 20px; text-align:left; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; border-bottom:2px solid var(--border); background:var(--bg-subtle); }
+    .comp-table th.highlight { color:var(--accent); }
+    .comp-table td { padding:14px 20px; font-size:14px; border-bottom:1px solid var(--border); background:#fff; }
+    .comp-table tr:hover td { background:rgba(108,71,255,0.02); }
+    .comp-table .check { color:var(--accent-3); font-weight:700; }
+    .comp-table .dash { color:var(--border-strong); }
+    .comp-table .cat-row td { background:var(--bg-subtle)!important; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); padding:10px 20px; }
+
+    /* FAQ */
+    .faq-section { }
+    .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:48px; }
+    .faq-item { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:28px; }
+    .faq-question { font-size:16px; font-weight:700; margin-bottom:10px; }
+    .faq-answer { font-size:15px; color:var(--text-muted); line-height:1.65; }
+
+    /* TALK TO SALES */
+    .sales-section { background:var(--accent); color:#fff; text-align:center; }
+    .sales-section h2 { color:#fff; }
+    .sales-section p { color:rgba(255,255,255,0.8); font-size:18px; margin:16px auto 36px; max-width:500px; }
+    .sales-features { display:flex; gap:32px; justify-content:center; margin-bottom:40px; flex-wrap:wrap; }
+    .sales-feature { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; }
+    .sales-feature::before { content:'✓'; font-weight:800; }
+
+    footer { background:var(--text); color:rgba(255,255,255,0.7); padding:60px 48px 40px; }
+    .footer-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+    .footer-brand { font-weight:800; font-size:20px; color:#fff; margin-bottom:12px; letter-spacing:-0.03em; }
+    .footer-brand span { color:var(--accent); }
+    .footer-col h4 { color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+    .footer-col a { display:block; color:rgba(255,255,255,0.5); text-decoration:none; font-size:14px; margin-bottom:8px; transition:color .2s; }
+    .footer-col a:hover { color:#fff; }
+    .footer-bottom { max-width:1200px; margin:0 auto; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; font-size:13px; }
+
+    @media(max-width:768px) {
+      nav { padding:0 24px; } .nav-links { display:none; }
+      .hero-section, section { padding:64px 24px; }
+      h1 { font-size:36px; } h2 { font-size:28px; }
+      .pricing-grid, .faq-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Orbit<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <a href="contact.html" class="btn btn-primary">Get a Demo</a>
+</nav>
+
+<div class="hero-section">
+  <div class="section-label">Pricing</div>
+  <h1>Transparent pricing.<br>No hidden fees.</h1>
+  <p>All plans include unlimited integrations, full data history, and onboarding support. Scale as your team grows.</p>
+  <div class="toggle-row">
+    <span class="toggle-label">Monthly</span>
+    <span class="toggle-label" style="color:var(--text-muted)">Annual</span>
+    <span class="toggle-badge">Save 20%</span>
+  </div>
+</div>
+
+<section class="pricing-section">
+  <div class="pricing-grid">
+    <!-- STARTER -->
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$199<span>/mo</span></div>
+      <div class="plan-billing">Billed monthly · $159/mo annually</div>
+      <p class="plan-desc">For early-stage SaaS teams getting serious about tracking customer acquisition costs for the first time.</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Up to 3 team members</li>
+        <li><span class="check">✓</span> Core CAC & LTV dashboards</li>
+        <li><span class="check">✓</span> 2 CRM/billing integrations</li>
+        <li><span class="check">✓</span> 12-month data history</li>
+        <li><span class="check">✓</span> Monthly PDF reports</li>
+        <li><span class="check">✓</span> Email support (48h SLA)</li>
+        <li class="muted"><span class="dash">—</span> Payback modeling</li>
+        <li class="muted"><span class="dash">—</span> Efficiency alerts</li>
+        <li class="muted"><span class="dash">—</span> Board-ready exports</li>
+      </ul>
+      <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Get Started Free</a>
+    </div>
+    <!-- SCALE -->
+    <div class="pricing-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Scale</div>
+      <div class="plan-price" style="color:var(--accent);">$599<span>/mo</span></div>
+      <div class="plan-billing">Billed monthly · $479/mo annually</div>
+      <p class="plan-desc">For growth-stage teams optimizing spend efficiency and preparing for investor scrutiny on unit economics.</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Up to 15 team members</li>
+        <li><span class="check">✓</span> Full unit economics suite</li>
+        <li><span class="check">✓</span> Unlimited integrations</li>
+        <li><span class="check">✓</span> Full data history</li>
+        <li><span class="check">✓</span> Payback period modeling</li>
+        <li><span class="check">✓</span> Efficiency alerts & thresholds</li>
+        <li><span class="check">✓</span> Board-ready export templates</li>
+        <li><span class="check">✓</span> Scenario modeling</li>
+        <li><span class="check">✓</span> Priority support (8h SLA)</li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Get a Demo</a>
+    </div>
+    <!-- ENTERPRISE -->
+    <div class="pricing-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price" style="font-size:36px;">Custom</div>
+      <div class="plan-billing">Annual contract · volume pricing</div>
+      <p class="plan-desc">For larger organizations with complex data models, multi-product lines, or compliance requirements.</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Unlimited users</li>
+        <li><span class="check">✓</span> Custom data models</li>
+        <li><span class="check">✓</span> SSO & SAML authentication</li>
+        <li><span class="check">✓</span> Dedicated CSM</li>
+        <li><span class="check">✓</span> 99.9% uptime SLA</li>
+        <li><span class="check">✓</span> Custom integrations</li>
+        <li><span class="check">✓</span> Data warehouse export</li>
+        <li><span class="check">✓</span> SOC 2 Type II compliance</li>
+        <li><span class="check">✓</span> 24/7 phone & Slack support</li>
+      </ul>
+      <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Talk to Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comp-section">
+  <div class="container">
+    <div class="section-label">Detailed Comparison</div>
+    <h2>Everything, side by side.</h2>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="width:40%">Feature</th>
+          <th>Starter</th>
+          <th class="highlight">Scale</th>
+          <th>Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat-row"><td colspan="4">Core Analytics</td></tr>
+        <tr><td>CAC dashboards</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>LTV modeling</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Segmented CAC (channel, rep, region)</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Cohort analysis</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr class="cat-row"><td colspan="4">Payback & Modeling</td></tr>
+        <tr><td>Payback period tracking</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Scenario modeling</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Custom data models</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+        <tr class="cat-row"><td colspan="4">Alerts & Reporting</td></tr>
+        <tr><td>Efficiency alerts</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Board-ready export</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Custom report templates</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+        <tr class="cat-row"><td colspan="4">Integrations & Security</td></tr>
+        <tr><td>CRM integrations</td><td>2</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Ad platform integrations</td><td>2</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>SSO / SAML</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+        <tr><td>SOC 2 Type II</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+        <tr class="cat-row"><td colspan="4">Support</td></tr>
+        <tr><td>Onboarding</td><td>Self-serve</td><td>Guided</td><td>White-glove</td></tr>
+        <tr><td>Support SLA</td><td>48 hours</td><td>8 hours</td><td>24/7</td></tr>
+        <tr><td>Dedicated CSM</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2>Common questions.</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-question">Can I try Orbit before committing?</div>
+        <div class="faq-answer">Yes. We offer a 14-day free trial on all plans, no credit card required. You can also book a personalized demo with our team to see Orbit running on data similar to yours.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How long does setup take?</div>
+        <div class="faq-answer">Most teams are fully connected and seeing data in 2–4 hours. We handle the integration setup during onboarding, and our team walks you through the first dashboard configuration together.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What CRMs and billing tools do you connect to?</div>
+        <div class="faq-answer">We connect natively to Salesforce, HubSpot, Stripe, Chargebee, Recurly, Google Ads, LinkedIn Ads, Facebook Ads, Snowflake, BigQuery, Segment, and Outreach. Custom integrations available on Enterprise.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I change plans as I grow?</div>
+        <div class="faq-answer">Absolutely. Upgrade or downgrade any time. If you upgrade, you're prorated immediately. If you downgrade at renewal, the change takes effect at the start of your next billing cycle.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do you offer discounts for annual billing?</div>
+        <div class="faq-answer">Yes — annual plans are 20% off the monthly rate. We also offer custom pricing for startups pre-Series A and for non-profits. Reach out and we'll make something work.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is my data secure?</div>
+        <div class="faq-answer">We use bank-grade encryption at rest and in transit. Orbit is SOC 2 Type II compliant on Enterprise plans. We never sell or share your data. Your data stays yours, always.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TALK TO SALES -->
+<section class="sales-section">
+  <div class="container">
+    <h2>Talk to our team.</h2>
+    <p>Not sure which plan is right? We'll help you figure out exactly what you need — no sales pressure.</p>
+    <div class="sales-features">
+      <div class="sales-feature">30-min demo</div>
+      <div class="sales-feature">Custom pricing available</div>
+      <div class="sales-feature">Answer any technical question</div>
+    </div>
+    <a href="contact.html" class="btn" style="background:#fff;color:var(--accent);font-size:16px;padding:14px 36px;font-weight:700;">Talk to Sales →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Orbit<span>.</span></div>
+      <p style="font-size:14px;line-height:1.6;">CAC Intelligence & Unit Economics for B2B SaaS teams.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="#">Integrations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Orbit Technologies Inc.</span>
+    <span>Built for SaaS teams who mean business.</span>
+  </div>
+</footer>
+
+</body>
+</html>

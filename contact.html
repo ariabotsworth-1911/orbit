@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Demo — Orbit CAC Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FFFFFF; --bg-subtle:#F7F7F8; --bg-card:#FAFAFA; --accent:#6C47FF; --accent-2:#FF5C3A; --accent-3:#00C47A; --text:#0D0D0D; --text-muted:#6B7280; --border:#E5E7EB; --border-strong:#D1D5DB; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:68px; border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(255,255,255,0.95); backdrop-filter:blur(12px); z-index:100; }
+    .nav-logo { font-weight:800; font-size:22px; letter-spacing:-0.04em; color:var(--text); text-decoration:none; }
+    .nav-logo span { color:var(--accent); }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--text-muted); font-weight:500; font-size:15px; transition:color .2s; }
+    .nav-links a:hover { color:var(--text); }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; transition:all .2s; cursor:pointer; border:none; font-family:'Inter',sans-serif; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#5535e0; transform:translateY(-1px); box-shadow:0 8px 24px rgba(108,71,255,0.3); }
+
+    .page-layout { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100vh - 68px); }
+
+    /* LEFT PANEL */
+    .left-panel { background:var(--accent); color:#fff; padding:72px 64px; display:flex; flex-direction:column; justify-content:center; }
+    .left-panel .section-label { font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:12px; }
+    .left-panel h1 { font-size:48px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin-bottom:20px; }
+    .left-panel p { color:rgba(255,255,255,0.8); font-size:17px; line-height:1.7; margin-bottom:48px; }
+    .what-happens { }
+    .what-happens h3 { font-size:13px; text-transform:uppercase; letter-spacing:0.08em; font-weight:700; color:rgba(255,255,255,0.5); margin-bottom:24px; }
+    .step { display:flex; align-items:flex-start; gap:16px; margin-bottom:24px; }
+    .step-num { width:36px; height:36px; background:rgba(255,255,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px; flex-shrink:0; }
+    .step-content h4 { font-size:15px; font-weight:700; margin-bottom:4px; }
+    .step-content p { font-size:14px; color:rgba(255,255,255,0.7); margin-bottom:0; line-height:1.5; }
+    .social-proof { margin-top:48px; padding-top:40px; border-top:1px solid rgba(255,255,255,0.15); }
+    .proof-row { display:flex; gap:32px; flex-wrap:wrap; }
+    .proof-item { }
+    .proof-num { font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:600; line-height:1; }
+    .proof-label { font-size:13px; color:rgba(255,255,255,0.6); margin-top:4px; }
+
+    /* RIGHT PANEL */
+    .right-panel { background:var(--bg-subtle); padding:72px 64px; display:flex; flex-direction:column; justify-content:center; }
+    .right-panel h2 { font-size:32px; font-weight:800; letter-spacing:-0.03em; margin-bottom:8px; }
+    .right-panel .subtitle { color:var(--text-muted); font-size:15px; margin-bottom:40px; }
+
+    .form-group { margin-bottom:20px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:var(--text); }
+    input, select, textarea { width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:8px; font-size:15px; font-family:'Inter',sans-serif; color:var(--text); background:#fff; outline:none; transition:border-color .2s; }
+    input:focus, select:focus, textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(108,71,255,0.08); }
+    textarea { resize:vertical; min-height:100px; }
+    select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; }
+    .submit-btn { width:100%; padding:15px; font-size:16px; border-radius:10px; margin-top:8px; }
+    .form-note { font-size:13px; color:var(--text-muted); text-align:center; margin-top:14px; }
+    .form-note a { color:var(--accent); text-decoration:none; }
+
+    /* DIRECT CONTACT */
+    .contact-options { padding:64px 48px; }
+    .contact-options h2 { font-size:36px; font-weight:800; letter-spacing:-0.03em; margin-bottom:12px; }
+    .contact-options p { color:var(--text-muted); margin-bottom:40px; }
+    .contact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:800px; }
+    .contact-card { background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:28px; }
+    .contact-card-icon { font-size:28px; margin-bottom:14px; }
+    .contact-card h4 { font-size:15px; font-weight:700; margin-bottom:6px; }
+    .contact-card p { font-size:14px; color:var(--text-muted); margin-bottom:12px; }
+    .contact-card a { color:var(--accent); font-weight:600; font-size:14px; text-decoration:none; }
+
+    footer { background:var(--text); color:rgba(255,255,255,0.7); padding:60px 48px 40px; }
+    .footer-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+    .footer-brand { font-weight:800; font-size:20px; color:#fff; margin-bottom:12px; letter-spacing:-0.03em; }
+    .footer-brand span { color:var(--accent); }
+    .footer-col h4 { color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+    .footer-col a { display:block; color:rgba(255,255,255,0.5); text-decoration:none; font-size:14px; margin-bottom:8px; }
+    .footer-col a:hover { color:#fff; }
+    .footer-bottom { max-width:1200px; margin:0 auto; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; font-size:13px; }
+
+    @media(max-width:768px) {
+      nav { padding:0 24px; } .nav-links { display:none; }
+      .page-layout { grid-template-columns:1fr; }
+      .left-panel { padding:48px 24px; }
+      .left-panel h1 { font-size:36px; }
+      .right-panel { padding:48px 24px; }
+      .form-row { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      .contact-options { padding:48px 24px; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Orbit<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <a href="#form" class="btn btn-primary">Get a Demo</a>
+</nav>
+
+<div class="page-layout" id="form">
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="section-label">Get a Demo</div>
+    <h1>See your unit economics come to life.</h1>
+    <p>30 minutes. Live demo with your questions answered. No slides, no canned pitch. We'll show you exactly how Orbit works with your stack.</p>
+
+    <div class="what-happens">
+      <h3>What happens next</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>We'll reach out within 1 business day</h4>
+          <p>A real human from our team — not an automated sequence — will email to find a time that works.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Custom 30-minute demo</h4>
+          <p>We'll prep based on your stack and goals. You'll see Orbit with data that looks like yours, not a generic demo account.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Free trial if it's a fit</h4>
+          <p>If Orbit makes sense for your team, you can start a 14-day free trial with full access on the spot.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-proof">
+      <div class="proof-row">
+        <div class="proof-item">
+          <div class="proof-num">340+</div>
+          <div class="proof-label">Companies on Orbit</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">2–4hr</div>
+          <div class="proof-label">Average setup time</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">18mo</div>
+          <div class="proof-label">Avg. payback improvement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <h2>Request a demo</h2>
+    <p class="subtitle">Tell us about your team and we'll prepare something relevant.</p>
+
+    <form>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" placeholder="Marcus">
+        </div>
+        <div class="form-group">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" placeholder="Chen">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Work email</label>
+        <input type="email" id="email" placeholder="marcus@company.com">
+      </div>
+      <div class="form-group">
+        <label for="company">Company name</label>
+        <input type="text" id="company" placeholder="Acme SaaS Co.">
+      </div>
+      <div class="form-group">
+        <label for="role">Your role</label>
+        <select id="role">
+          <option value="">Select your role</option>
+          <option>CFO / VP Finance</option>
+          <option>CEO / Founder</option>
+          <option>VP Growth / Head of Growth</option>
+          <option>Head of Revenue Operations</option>
+          <option>Financial Analyst</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="team-size">Finance / analytics team size</label>
+        <select id="team-size">
+          <option value="">Select team size</option>
+          <option>Just me</option>
+          <option>2–5 people</option>
+          <option>6–15 people</option>
+          <option>16–50 people</option>
+          <option>50+ people</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="cac-method">How do you currently track CAC?</label>
+        <select id="cac-method">
+          <option value="">Select current method</option>
+          <option>Google Sheets / Excel</option>
+          <option>Looker / Tableau / Power BI</option>
+          <option>Manual + CRM exports</option>
+          <option>We don't track it well</option>
+          <option>Other BI tool</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="notes">Anything specific you want to see?</label>
+        <textarea id="notes" placeholder="e.g. We want to see CAC by rep and compare LTV across our SMB vs. Enterprise tiers..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary submit-btn">Request Demo →</button>
+      <p class="form-note">No spam, ever. By submitting you agree to our <a href="#">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</div>
+
+<!-- DIRECT CONTACT -->
+<section class="contact-options">
+  <div class="container">
+    <h2>Prefer a different way to reach us?</h2>
+    <p>We're a real team. You'll always get a real person.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <h4>Email us directly</h4>
+        <p>Reach our sales team for questions, custom pricing, or partnership inquiries.</p>
+        <a href="mailto:sales@orbitmetrics.com">sales@orbitmetrics.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">💬</div>
+        <h4>Live chat</h4>
+        <p>Available weekdays 9am–6pm PT. Typical response time under 5 minutes.</p>
+        <a href="#">Open chat →</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <h4>Talk to sales</h4>
+        <p>Prefer a phone call? Schedule a quick call with a member of our sales team.</p>
+        <a href="#">Schedule a call →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Orbit<span>.</span></div>
+      <p style="font-size:14px;line-height:1.6;">CAC Intelligence & Unit Economics for B2B SaaS teams.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="#">Integrations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Orbit Technologies Inc.</span>
+    <span>Built for SaaS teams who mean business.</span>
+  </div>
+</footer>
+
+</body>
+</html>

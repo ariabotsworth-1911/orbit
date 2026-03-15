@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Orbit CAC Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FFFFFF; --bg-subtle:#F7F7F8; --bg-card:#FAFAFA; --accent:#6C47FF; --accent-2:#FF5C3A; --accent-3:#00C47A; --text:#0D0D0D; --text-muted:#6B7280; --border:#E5E7EB; --border-strong:#D1D5DB; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:68px; border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(255,255,255,0.95); backdrop-filter:blur(12px); z-index:100; }
+    .nav-logo { font-weight:800; font-size:22px; letter-spacing:-0.04em; color:var(--text); text-decoration:none; }
+    .nav-logo span { color:var(--accent); }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--text-muted); font-weight:500; font-size:15px; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text); }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; transition:all .2s; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#5535e0; }
+    section { padding:80px 48px; }
+    .container { max-width:1100px; margin:0 auto; }
+    .section-label { font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-weight:700; color:var(--accent); margin-bottom:12px; }
+    h1 { font-size:52px; font-weight:800; letter-spacing:-0.03em; line-height:1.05; }
+    h2 { font-size:38px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+
+    .hero-section { padding:80px 48px 48px; background:var(--bg-subtle); }
+    .hero-section p { color:var(--text-muted); font-size:19px; margin-top:14px; max-width:540px; }
+
+    .tag { display:inline-block; font-size:11px; font-weight:700; padding:4px 10px; border-radius:100px; text-transform:uppercase; letter-spacing:0.06em; }
+    .tag-purple { background:rgba(108,71,255,0.1); color:var(--accent); }
+    .tag-coral { background:rgba(255,92,58,0.1); color:var(--accent-2); }
+    .tag-green { background:rgba(0,196,122,0.1); color:var(--accent-3); }
+    .tag-gray { background:var(--border); color:var(--text-muted); }
+
+    /* FEATURED */
+    .featured-section { padding:64px 48px; }
+    .featured-card { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 4px 32px rgba(0,0,0,0.06); transition:all .2s; }
+    .featured-card:hover { box-shadow:0 12px 48px rgba(0,0,0,0.1); transform:translateY(-2px); }
+    .featured-image { background:linear-gradient(135deg,#6C47FF,#FF5C3A); min-height:360px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .featured-image::after { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-590022?w=800&auto=format&fit=crop&q=80') center/cover no-repeat; mix-blend-mode:overlay; opacity:0.3; }
+    .featured-image-inner { text-align:center; z-index:1; padding:40px; }
+    .featured-big-num { font-family:'JetBrains Mono',monospace; font-size:80px; font-weight:600; color:rgba(255,255,255,0.9); line-height:1; }
+    .featured-big-label { color:rgba(255,255,255,0.7); font-size:16px; margin-top:8px; }
+    .featured-content { padding:48px; background:#fff; display:flex; flex-direction:column; justify-content:center; }
+    .featured-content .tag { margin-bottom:16px; }
+    .featured-content h2 { font-size:32px; margin-bottom:16px; }
+    .featured-content p { color:var(--text-muted); font-size:16px; line-height:1.7; margin-bottom:24px; }
+    .post-meta { display:flex; align-items:center; gap:16px; font-size:13px; color:var(--text-muted); }
+    .post-meta .author { font-weight:600; color:var(--text); }
+    .read-more { color:var(--accent); font-weight:700; font-size:15px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .read-more:hover { gap:10px; }
+
+    /* ARTICLES GRID */
+    .articles-section { background:var(--bg-subtle); }
+    .articles-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+    .article-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:all .2s; }
+    .article-card:hover { transform:translateY(-3px); box-shadow:0 8px 32px rgba(0,0,0,0.08); border-color:var(--accent); }
+    .article-image { height:180px; background:linear-gradient(135deg,#6C47FF,#9B6FFF); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .article-image.coral { background:linear-gradient(135deg,#FF5C3A,#FF8C6B); }
+    .article-image.green { background:linear-gradient(135deg,#00C47A,#00A065); }
+    .article-image.dark { background:linear-gradient(135deg,#1a1a2e,#6C47FF); }
+    .article-image.warm { background:linear-gradient(135deg,#FF5C3A,#6C47FF); }
+    .article-image-num { font-family:'JetBrains Mono',monospace; font-size:48px; font-weight:600; color:rgba(255,255,255,0.3); }
+    .article-body { padding:24px; }
+    .article-body .tag { margin-bottom:12px; }
+    .article-title { font-size:17px; font-weight:700; line-height:1.4; margin-bottom:10px; letter-spacing:-0.01em; }
+    .article-excerpt { font-size:14px; color:var(--text-muted); line-height:1.65; margin-bottom:18px; }
+    .article-meta { display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--text-muted); }
+    .article-author { font-weight:600; color:var(--text); }
+
+    /* NEWSLETTER */
+    .newsletter-section { text-align:center; }
+    .newsletter-section h2 { margin-bottom:14px; }
+    .newsletter-section p { color:var(--text-muted); font-size:17px; max-width:480px; margin:0 auto 28px; }
+    .newsletter-form { display:flex; gap:12px; max-width:440px; margin:0 auto; }
+    .newsletter-input { flex:1; padding:13px 18px; border-radius:8px; border:1.5px solid var(--border); font-size:15px; outline:none; font-family:'Inter',sans-serif; }
+    .newsletter-input:focus { border-color:var(--accent); }
+
+    footer { background:var(--text); color:rgba(255,255,255,0.7); padding:60px 48px 40px; }
+    .footer-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+    .footer-brand { font-weight:800; font-size:20px; color:#fff; margin-bottom:12px; letter-spacing:-0.03em; }
+    .footer-brand span { color:var(--accent); }
+    .footer-col h4 { color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+    .footer-col a { display:block; color:rgba(255,255,255,0.5); text-decoration:none; font-size:14px; margin-bottom:8px; }
+    .footer-col a:hover { color:#fff; }
+    .footer-bottom { max-width:1200px; margin:0 auto; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; font-size:13px; }
+
+    @media(max-width:768px) {
+      nav { padding:0 24px; } .nav-links { display:none; }
+      section, .hero-section, .featured-section { padding:48px 24px; }
+      h1 { font-size:36px; } h2 { font-size:28px; }
+      .featured-card { grid-template-columns:1fr; }
+      .featured-image { min-height:220px; }
+      .articles-grid { grid-template-columns:1fr; }
+      .newsletter-form { flex-direction:column; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Orbit<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+  </ul>
+  <a href="contact.html" class="btn btn-primary">Get a Demo</a>
+</nav>
+
+<div class="hero-section">
+  <div class="container">
+    <div class="section-label">The Orbit Blog</div>
+    <h1>Unit economics, growth efficiency,<br>and the math that drives SaaS.</h1>
+    <p>Deep research and practical frameworks for CFOs, VPs of Finance, and growth leaders.</p>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section class="featured-section">
+  <div class="container">
+    <div class="featured-card">
+      <div class="featured-image">
+        <div class="featured-image-inner">
+          <div class="featured-big-num">$1,840</div>
+          <div class="featured-big-label">Average B2B SaaS CAC, 2024</div>
+        </div>
+      </div>
+      <div class="featured-content">
+        <span class="tag tag-purple">CAC Benchmarks</span>
+        <h2>The 2024 B2B SaaS CAC Benchmark Report: What 340 Companies Taught Us</h2>
+        <p>We analyzed CAC data across 340+ B2B SaaS companies in the Orbit platform. Here's what efficient customer acquisition actually looks like at each growth stage — and where most companies are quietly bleeding.</p>
+        <div class="post-meta" style="margin-bottom:20px;">
+          <span class="author">Marcus Chen</span>
+          <span>·</span>
+          <span>November 14, 2024</span>
+          <span>·</span>
+          <span>12 min read</span>
+        </div>
+        <a href="#" class="read-more">Read the full report →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles-section">
+  <div class="container">
+    <div class="section-label">Latest Articles</div>
+    <h2>From the Orbit team.</h2>
+    <div class="articles-grid">
+
+      <div class="article-card">
+        <div class="article-image">
+          <span class="article-image-num">3.8x</span>
+        </div>
+        <div class="article-body">
+          <span class="tag tag-green">LTV Modeling</span>
+          <h3 class="article-title">Why Your LTV:CAC Ratio Is Lying to You (And How to Fix It)</h3>
+          <p class="article-excerpt">Most SaaS teams calculate LTV on a 12-month horizon with no churn adjustment. Here's the correct way to model it — and why it changes your funding story completely.</p>
+          <div class="article-meta">
+            <span><span class="article-author">Priya Nair</span> · Oct 28, 2024</span>
+            <span>9 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-image coral">
+          <span class="article-image-num">18mo</span>
+        </div>
+        <div class="article-body">
+          <span class="tag tag-coral">Payback Period</span>
+          <h3 class="article-title">The Payback Period Problem: Why 24 Months Is the New Danger Zone</h3>
+          <p class="article-excerpt">With SaaS multiples compressed and venture more cautious, payback period has become a board-level metric. Here's the framework investors are actually using to evaluate it.</p>
+          <div class="article-meta">
+            <span><span class="article-author">Lauren Mills</span> · Oct 15, 2024</span>
+            <span>7 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-image dark">
+          <span class="article-image-num">↓31%</span>
+        </div>
+        <div class="article-body">
+          <span class="tag tag-purple">Growth Efficiency</span>
+          <h3 class="article-title">How Stacklane Cut Their CAC by 31% Without Cutting Spend</h3>
+          <p class="article-excerpt">A case study in channel segmentation. When Stacklane's VP Finance finally saw CAC broken down by channel in Orbit, she knew exactly which three campaigns to pause immediately.</p>
+          <div class="article-meta">
+            <span><span class="article-author">Marcus Chen</span> · Sep 30, 2024</span>
+            <span>11 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-image warm">
+          <span class="article-image-num">NRR</span>
+        </div>
+        <div class="article-body">
+          <span class="tag tag-green">SaaS Metrics</span>
+          <h3 class="article-title">NRR vs. GRR: Which Metric Actually Tells You If You Have a Retention Problem</h3>
+          <p class="article-excerpt">Gross Revenue Retention and Net Revenue Retention tell very different stories. Understanding both — and when each one matters — is table stakes for any SaaS finance leader.</p>
+          <div class="article-meta">
+            <span><span class="article-author">Priya Nair</span> · Sep 12, 2024</span>
+            <span>8 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-image green">
+          <span class="article-image-num">CAC</span>
+        </div>
+        <div class="article-body">
+          <span class="tag tag-purple">Attribution</span>
+          <h3 class="article-title">Multi-Touch Attribution for SaaS: The Only Guide That Actually Works in Practice</h3>
+          <p class="article-excerpt">First-touch, last-touch, linear, time-decay — which attribution model gives you a CAC number you can actually trust? The honest answer might surprise you.</p>
+          <div class="article-meta">
+            <span><span class="article-author">Ben Larson</span> · Aug 28, 2024</span>
+            <span>13 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-image" style="background:linear-gradient(135deg,#0D0D0D,#6C47FF);">
+          <span class="article-image-num">Q3</span>
+        </div>
+        <div class="article-body">
+          <span class="tag tag-gray">SaaS Metrics</span>
+          <h3 class="article-title">The SaaS Metrics That Investors Actually Care About in 2024</h3>
+          <p class="article-excerpt">The metrics that get Series A deals done have shifted. CAC efficiency, payback period, and NRR have replaced raw ARR growth as the primary lenses. Here's how to present them.</p>
+          <div class="article-meta">
+            <span><span class="article-author">Sofia Petrov</span> · Aug 14, 2024</span>
+            <span>10 min read</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="section-label">Newsletter</div>
+    <h2>Unit economics, delivered weekly.</h2>
+    <p>Benchmarks, frameworks, and case studies from the Orbit data team. No fluff. 4,200+ subscribers.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="you@company.com">
+      <a href="#" class="btn btn-primary">Subscribe</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Orbit<span>.</span></div>
+      <p style="font-size:14px;line-height:1.6;">CAC Intelligence & Unit Economics for B2B SaaS teams.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="#">Integrations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Orbit Technologies Inc.</span>
+    <span>Built for SaaS teams who mean business.</span>
+  </div>
+</footer>
+
+</body>
+</html>

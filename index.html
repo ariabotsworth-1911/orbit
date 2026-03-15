@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit — CAC Intelligence Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-subtle: #F7F7F8;
+      --bg-card: #FAFAFA;
+      --accent: #6C47FF;
+      --accent-2: #FF5C3A;
+      --accent-3: #00C47A;
+      --text: #0D0D0D;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 68px; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px); z-index: 100;
+    }
+    .nav-logo { font-weight: 800; font-size: 22px; letter-spacing: -0.04em; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 15px; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; transition: all .2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #5535e0; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(108,71,255,0.3); }
+    .btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-lg { padding: 14px 32px; font-size: 16px; border-radius: 10px; }
+
+    /* HERO */
+    .hero {
+      padding: 96px 48px 80px;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(108,71,255,0.08); color: var(--accent); font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; border: 1px solid rgba(108,71,255,0.2); }
+    .hero-badge::before { content: '●'; font-size: 8px; }
+    h1 { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; }
+    h1 .gradient { background: linear-gradient(135deg, #6C47FF, #FF5C3A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 19px; color: var(--text-muted); line-height: 1.6; margin-bottom: 36px; max-width: 480px; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual {
+      background: var(--bg-subtle); border-radius: 16px; border: 1px solid var(--border);
+      padding: 32px; position: relative; overflow: hidden;
+    }
+    .hero-visual::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px; background: radial-gradient(circle, rgba(108,71,255,0.15), transparent);
+      border-radius: 50%;
+    }
+    .dash-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .dash-title { font-weight: 700; font-size: 15px; }
+    .dash-period { font-size: 12px; color: var(--text-muted); background: var(--border); padding: 4px 10px; border-radius: 6px; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .metric-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .metric-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .metric-value { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600; }
+    .metric-value.up { color: var(--accent-3); }
+    .metric-value.down { color: var(--accent-2); }
+    .metric-value.purple { color: var(--accent); }
+    .metric-delta { font-size: 11px; margin-top: 4px; }
+    .metric-delta.positive { color: var(--accent-3); }
+    .metric-delta.negative { color: var(--accent-2); }
+    .chart-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .chart-bar-label { font-size: 12px; color: var(--text-muted); width: 60px; text-align: right; }
+    .chart-bar-track { flex: 1; background: var(--border); border-radius: 4px; height: 8px; overflow: hidden; }
+    .chart-bar-fill { height: 100%; border-radius: 4px; background: var(--accent); }
+    .chart-bar-fill.coral { background: var(--accent-2); }
+    .chart-bar-fill.green { background: var(--accent-3); }
+
+    /* LOGOS */
+    .logos-bar { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 48px; }
+    .logos-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 48px; justify-content: center; flex-wrap: wrap; }
+    .logos-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .logo-item { font-weight: 700; font-size: 15px; color: var(--border-strong); letter-spacing: -0.02em; }
+
+    /* SECTIONS */
+    section { padding: 96px 48px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+    h2 { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px; }
+    h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-sub { font-size: 18px; color: var(--text-muted); max-width: 540px; }
+
+    /* PROBLEM */
+    .problem-section { background: var(--bg-subtle); }
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .problem-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 36px; position: relative; overflow: hidden; }
+    .problem-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent-2); }
+    .problem-icon { font-size: 32px; margin-bottom: 20px; }
+    .problem-card p { color: var(--text-muted); font-size: 15px; line-height: 1.65; margin-top: 8px; }
+
+    /* FEATURES */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .feature-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 32px; transition: all .2s; }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(108,71,255,0.1); }
+    .feature-icon { width: 44px; height: 44px; background: rgba(108,71,255,0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .feature-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-top: 6px; }
+
+    /* STATS */
+    .stats-section { background: var(--accent); color: #fff; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; text-align: center; }
+    .stat-value { font-family: 'JetBrains Mono', monospace; font-size: 64px; font-weight: 600; line-height: 1; margin-bottom: 12px; }
+    .stat-label { font-size: 16px; opacity: 0.8; font-weight: 500; }
+    .stats-section h2 { color: #fff; }
+    .stats-section .section-label { color: rgba(255,255,255,0.6); }
+
+    /* TESTIMONIALS */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .testimonial-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
+    .testimonial-quote { font-size: 16px; line-height: 1.7; color: var(--text); margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; }
+    .author-name { font-weight: 700; font-size: 14px; }
+    .author-role { font-size: 13px; color: var(--text-muted); }
+
+    /* PRICING PREVIEW */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .pricing-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 36px; position: relative; }
+    .pricing-card.popular { border-color: var(--accent); border-width: 2px; }
+    .popular-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 100px; white-space: nowrap; }
+    .pricing-name { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+    .pricing-price { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 600; line-height: 1; margin-bottom: 6px; }
+    .pricing-price span { font-size: 16px; font-weight: 400; color: var(--text-muted); font-family: 'Inter', sans-serif; }
+    .pricing-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+    .pricing-features { list-style: none; margin-bottom: 32px; }
+    .pricing-features li { font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .pricing-features li::before { content: '✓'; color: var(--accent-3); font-weight: 700; }
+
+    /* FOOTER CTA */
+    .footer-cta { background: linear-gradient(135deg, #6C47FF, #FF5C3A); padding: 80px 48px; text-align: center; }
+    .footer-cta h2 { color: #fff; margin-bottom: 16px; }
+    .footer-cta p { color: rgba(255,255,255,0.8); font-size: 18px; margin-bottom: 36px; }
+    .email-form { display: flex; gap: 12px; max-width: 440px; margin: 0 auto; }
+    .email-input { flex: 1; padding: 13px 18px; border-radius: 8px; border: none; font-size: 15px; outline: none; }
+    .btn-white { background: #fff; color: var(--accent); font-weight: 700; }
+    .btn-white:hover { background: rgba(255,255,255,0.9); }
+
+    /* FOOTER */
+    footer { background: var(--text); color: rgba(255,255,255,0.7); padding: 60px 48px 40px; }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand { font-weight: 800; font-size: 20px; color: #fff; margin-bottom: 12px; letter-spacing: -0.03em; }
+    .footer-brand span { color: var(--accent); }
+    .footer-tagline { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+    .footer-col h4 { color: #fff; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; margin-bottom: 8px; transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeInUp 0.6s ease forwards; }
+    .fade-in-delay { animation: fadeInUp 0.6s ease 0.15s forwards; opacity: 0; }
+    .fade-in-delay-2 { animation: fadeInUp 0.6s ease 0.3s forwards; opacity: 0; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 64px 24px 48px; }
+      h1 { font-size: 42px; }
+      h2 { font-size: 32px; }
+      section { padding: 64px 24px; }
+      .problem-grid, .features-grid, .testimonials-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; gap: 32px; }
+      .stat-value { font-size: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .email-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Orbit<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <a href="contact.html" class="btn btn-primary">Get a Demo</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="fade-in">
+    <div class="hero-badge">Now in public beta</div>
+    <h1>Know Your CAC.<br><span class="gradient">Own Your Growth.</span></h1>
+    <p class="hero-sub">Orbit gives B2B SaaS finance and growth teams real-time visibility into customer acquisition costs, LTV, and payback periods — so every dollar you spend earns its place.</p>
+    <div class="hero-ctas">
+      <a href="contact.html" class="btn btn-primary btn-lg">Get a Demo</a>
+      <a href="features.html" class="btn btn-secondary btn-lg">Explore Features</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-in-delay">
+    <div class="dash-header">
+      <span class="dash-title">Unit Economics Overview</span>
+      <span class="dash-period">Last 30 days</span>
+    </div>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">Blended CAC</div>
+        <div class="metric-value purple">$1,840</div>
+        <div class="metric-delta negative">↓ 12% vs last mo.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">LTV:CAC Ratio</div>
+        <div class="metric-value up">4.2x</div>
+        <div class="metric-delta positive">↑ 0.4x vs last mo.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Payback Period</div>
+        <div class="metric-value">14 mo</div>
+        <div class="metric-delta positive">↓ 3 months</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">New MRR</div>
+        <div class="metric-value up">$48.2K</div>
+        <div class="metric-delta positive">↑ 22% MoM</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;font-weight:600;">CAC BY CHANNEL</div>
+      <div class="chart-bar-row"><span class="chart-bar-label">Paid Search</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:82%"></div></div></div>
+      <div class="chart-bar-row"><span class="chart-bar-label">Content</span><div class="chart-bar-track"><div class="chart-bar-fill green" style="width:44%"></div></div></div>
+      <div class="chart-bar-row"><span class="chart-bar-label">Outbound</span><div class="chart-bar-track"><div class="chart-bar-fill coral" style="width:68%"></div></div></div>
+      <div class="chart-bar-row"><span class="chart-bar-label">Referral</span><div class="chart-bar-track"><div class="chart-bar-fill green" style="width:28%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<div class="logos-bar">
+  <div class="logos-inner">
+    <span class="logos-label">Trusted by</span>
+    <span class="logo-item">Meridian</span>
+    <span class="logo-item">Stacklane</span>
+    <span class="logo-item">Vaultwise</span>
+    <span class="logo-item">Crestflow</span>
+    <span class="logo-item">Luminary</span>
+    <span class="logo-item">Prism AI</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2>You're flying blind<br>on your biggest lever.</h2>
+    <p class="section-sub">Most SaaS teams piece together CAC from spreadsheets, gut feel, and quarterly reports. That's too slow, too inaccurate, and too late.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">📊</div>
+        <h3>Spreadsheet sprawl</h3>
+        <p>Your CAC data lives across 6 spreadsheets, 3 ad platforms, and a CRM export someone ran last Tuesday. By the time it's reconciled, you've already made decisions on stale numbers.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🔀</div>
+        <h3>Channel blindness</h3>
+        <p>You know your blended CAC. But which channels are efficient? Which are burning budget? Allocating spend without segmented CAC is guessing with your CFO's money.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">⏱️</div>
+        <h3>Payback lag</h3>
+        <p>By the time you realize a cohort has a 28-month payback period, you've already hired two reps and committed to another quarter of overspend. The feedback loop is too slow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="container">
+    <div class="section-label">What Orbit Does</div>
+    <h2>Everything you need to<br>master unit economics.</h2>
+    <p class="section-sub">Built for finance and growth teams who need more than dashboards — they need answers.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C47FF" stroke-width="2.5" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </div>
+        <h3>CAC Breakdown Engine</h3>
+        <p>Segment CAC by channel, campaign, rep, and region. Blended vs. segmented views with automated attribution across your stack.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C47FF" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Payback Modeling</h3>
+        <p>Real-time payback period calculations by cohort and segment. Scenario modeling to see how pricing changes affect recovery timelines.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C47FF" stroke-width="2.5" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>LTV Forecasting</h3>
+        <p>Cohort-based LTV with churn-adjusted projections. Expansion revenue tracking and net revenue retention built in.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C47FF" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Live Dashboard</h3>
+        <p>Auto-updating metrics connected to your CRM, ad platforms, and billing system. No manual refreshes. No stale data.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C47FF" stroke-width="2.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Efficiency Alerts</h3>
+        <p>Get notified when a channel's CAC spikes, LTV:CAC drops below threshold, or payback drifts past your target window.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C47FF" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Board-Ready Reports</h3>
+        <p>Export investor-grade unit economics reports with one click. Formatted for board decks, fundraise data rooms, and quarterly reviews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="section-label">By the Numbers</div>
+    <h2>The platform that moves the metrics that matter.</h2>
+    <div class="stats-grid">
+      <div>
+        <div class="stat-value mono">$2.4B</div>
+        <div class="stat-label">CAC analyzed across customer base</div>
+      </div>
+      <div>
+        <div class="stat-value mono">340+</div>
+        <div class="stat-label">B2B SaaS companies on Orbit</div>
+      </div>
+      <div>
+        <div class="stat-value mono">18 mo</div>
+        <div class="stat-label">Avg. payback period improvement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="section-label">What Teams Are Saying</div>
+    <h2>Finance teams that<br>actually trust their numbers.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"We cut our blended CAC by 31% in two quarters just by seeing which channels were silently murdering our payback period. Orbit made the invisible visible."</p>
+        <div class="testimonial-author">
+          <div class="avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah Reinhold</div>
+            <div class="author-role">VP Finance, Stacklane</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Before Orbit, I was building CAC models in Sheets that took 3 days to refresh. Now our growth lead looks at live segmented CAC every morning. Game changer."</p>
+        <div class="testimonial-author">
+          <div class="avatar">DK</div>
+          <div>
+            <div class="author-name">David Kim</div>
+            <div class="author-role">CFO, Meridian Cloud</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Our Series B investors asked for unit economics in week one. I sent them the Orbit export. They said it was the most credible financial data package they'd seen from a Series A company."</p>
+        <div class="testimonial-author">
+          <div class="avatar">AL</div>
+          <div>
+            <div class="author-name">Anya Lawson</div>
+            <div class="author-role">CEO & Co-founder, Prism AI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section style="background: var(--bg-subtle);">
+  <div class="container">
+    <div class="section-label">Pricing</div>
+    <h2>Simple, transparent pricing.<br>No surprises.</h2>
+    <p class="section-sub">Start free, scale as your team grows. All plans include unlimited integrations and dedicated support.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">$199<span>/mo</span></div>
+        <div class="pricing-desc">For early-stage teams getting serious about unit economics.</div>
+        <ul class="pricing-features">
+          <li>Up to 3 users</li>
+          <li>Core CAC & LTV dashboards</li>
+          <li>2 channel integrations</li>
+          <li>Monthly reports</li>
+          <li>Email support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="pricing-name">Scale</div>
+        <div class="pricing-price">$599<span>/mo</span></div>
+        <div class="pricing-desc">For growth-stage teams optimizing every dollar of spend.</div>
+        <ul class="pricing-features">
+          <li>Up to 15 users</li>
+          <li>Full unit economics suite</li>
+          <li>Unlimited integrations</li>
+          <li>Payback modeling & alerts</li>
+          <li>Board-ready exports</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Get a Demo</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price" style="font-size:32px;">Custom</div>
+        <div class="pricing-desc">For larger organizations with complex data infrastructure.</div>
+        <ul class="pricing-features">
+          <li>Unlimited users</li>
+          <li>Custom data models</li>
+          <li>SSO & SAML</li>
+          <li>Dedicated CSM</li>
+          <li>SLA guarantee</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Talk to Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>Ready to own your growth metrics?</h2>
+  <p>Join 340+ SaaS teams that trust Orbit to track what moves the business.</p>
+  <div class="email-form">
+    <input type="email" class="email-input" placeholder="you@company.com">
+    <a href="contact.html" class="btn btn-white">Get Demo</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Orbit<span>.</span></div>
+      <p class="footer-tagline">CAC Intelligence & Unit Economics for B2B SaaS teams that take growth seriously.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="#">Integrations</a>
+      <a href="#">Changelog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="#">Careers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Security</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Orbit Technologies Inc. All rights reserved.</span>
+    <span>Built for SaaS teams who mean business.</span>
+  </div>
+</footer>
+
+</body>
+</html>
